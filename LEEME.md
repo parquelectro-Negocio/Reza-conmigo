@@ -5,7 +5,7 @@ Cada madrugada se graban los rezos de hoy y de los dos días siguientes, y se pu
 ## Puesta en marcha
 1. **Settings > Pages > Source: GitHub Actions**.
 2. Pestaña **Actions > Generar audios y publicar > Run workflow**.
-3. Cuando queda en verde, la página está en `https://parquelectro-negocio.github.io/reza-conmigo/`.
+3. Cuando queda en verde, la página está en `https://parquelectro-negocio.github.io/Reza-conmigo/`.
 
 ## Las voces
 - **Sin claves**: usa voces libres (Piper). No hace falta ninguna cuenta.
