@@ -1,0 +1,66 @@
+name: Generar audios y publicar
+on:
+  schedule:
+    - cron: "17 5 * * *"   # 2:17 de la madrugada en Argentina
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["ultimo.txt"]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      CLAVE: ${{ secrets.AZURE_KEY }}
+    timeout-minutes: 240
+    environment:
+      name: github-pages
+      url: ${{ steps.pub.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/cache/restore@v6
+        with:
+          path: cache
+          key: voces-${{ github.run_id }}
+          restore-keys: voces-
+      - run: npm install --no-audit --no-fund
+        working-directory: generador
+      - name: Preparar la voz libre (solo si no hay clave de Azure)
+        if: env.CLAVE == ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --break-system-packages piper-tts==1.9.2
+      - run: node generador/generar.mjs
+        env:
+          AZURE_KEY: ${{ secrets.AZURE_KEY }}
+          AZURE_REGION: ${{ secrets.AZURE_REGION }}
+      - uses: actions/cache/save@v6
+        if: always()
+        with:
+          path: cache
+          key: voces-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: sitio
+      - id: pub
+        uses: actions/deploy-pages@v5
+      # GitHub apaga los procesos programados si el proyecto pasa 60 dias sin cambios
+      - name: Mantener activo
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date +%d)" = "01" ] || [ "$(date +%d)" = "15" ]; then
+            date > ultimo.txt
+            git config user.name "reza-conmigo"
+            git config user.email "reza-conmigo@users.noreply.github.com"
+            git add ultimo.txt && git commit -m "Sigue activo" && git push
+          fi

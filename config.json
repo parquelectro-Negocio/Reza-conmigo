@@ -1,0 +1,14 @@
+{
+  "rezos": ["laudes", "visperas", "completas"],
+  "dias": 3,
+  "velocidad": "-6%",
+  "acentos": ["ar", "es"],
+  "voces": {
+    "ar": ["es-AR-TomasNeural", "es-AR-ElenaNeural"],
+    "es": ["es-ES-AlvaroNeural", "es-ES-ElviraNeural"]
+  },
+  "voces_libres": {
+    "ar": ["es_AR-daniela-high", "es_MX-ald-medium"],
+    "es": ["es_ES-davefx-medium", "es_ES-sharvard-medium"]
+  }
+}
