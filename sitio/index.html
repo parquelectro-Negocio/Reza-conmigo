@@ -84,13 +84,14 @@ const OPT=[['letra','Tamaño de la letra',[['1','Normal'],['1.2','Grande'],['1.4
 ['vel','Velocidad de la voz',[['0.8','Pausada'],['0.92','Tranquila'],['1','Normal'],['1.15','Rápida']]],
 ['voz','Voz',[['auto','Grabada (la mejor)'],['cel','La del teléfono']],'Si un rezo no está grabado, lo lee el teléfono.'],
 ['nom','Voz del teléfono: cuál',[['','La que elija el teléfono']],'Probá varias: algunas suenan mejor que otras.'],
-['acento','Acento de la voz grabada',[['ar','Argentina, dos voces'],['ar1','Argentina, solo voz de mujer'],['es','España']]],
+['acento','Voz grabada',[['ar1','Daniela (Argentina), recomendada'],['ar','Daniela y una voz de varón'],['es','Voces de España']]],
 ['titulos','Anunciar cada parte',0,'Dice "Himno", "Primer salmo", etcétera. Ayuda cuando no mirás la pantalla.'],
 ['solo','Empezar a rezar apenas se abre',0,'Para el auto: decís "Hey Google, abrí Rezá conmigo" y arranca. Hace falta tener la app instalada en la pantalla de inicio.'],
 ['invit','Empezar laudes con el invitatorio',0,'Por ahora, con la voz del teléfono.']];
-const cfg={letra:'1',simple:false,modo:'todo',vel:'1',voz:'auto',acento:'ar',nom:'',titulos:true,invit:false,solo:false};
+const cfg={letra:'1',simple:false,modo:'todo',vel:'1',voz:'auto',acento:'ar1',nom:'',titulos:true,invit:false,solo:false};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('reza')||'{}'))}catch{}
 if(cfg.vel=='1.05')cfg.vel='1';if(cfg.vel=='1.2')cfg.vel='1.15';
+if(!cfg.v2){cfg.acento='ar1';cfg.v2=1;try{localStorage.setItem('reza',JSON.stringify(cfg))}catch{}}
 const save=()=>{try{localStorage.setItem('reza',JSON.stringify(cfg))}catch{}};
 function apply(){document.documentElement.style.setProperty('--z',cfg.letra);document.body.classList.toggle('simple',cfg.simple)}
 $('ol').innerHTML=OPT.map(([k,l,v,h])=>v?`<div class="o"><label for="o-${k}">${l}</label><select id="o-${k}">${v.map(([a,b])=>`<option value="${a}">${b}</option>`).join('')}</select>${h?`<small>${h}</small>`:''}${k=='voz'?'<button id="try">Probar la voz</button><small id="tm" role="status"></small>':''}</div>`:`<div class="o ck"><label for="o-${k}">${l}</label><input type="checkbox" id="o-${k}">${h?`<small>${h}</small>`:''}</div>`).join('');
