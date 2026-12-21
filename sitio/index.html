@@ -3,9 +3,9 @@
 <meta name="claude:search" content="Aplicación para rezar la Liturgia de las Horas en español con lectura en voz alta: laudes, tercia, sexta, nona, vísperas, completas, oficio de lectura y Evangelio del día. Se elige el rezo y la fecha, y la voz lo lee de corrido o deja silencio para responder. Tiene letra ajustable, pantalla simple y modo auto con botones gigantes. Muestra un cielo ilustrado que cambia según la hora. Breviario, oficio divino, santoral.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#24306b"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#16121f);--ink:light-dark(#211a2b,#f1ecf5);--soft:light-dark(#5d5468,#b9aec6);--line:light-dark(#ded8e4,#3a3247);--red:light-dark(#b01c2e,#ff8d8d);--now:light-dark(#fde9c8,#43304f);--z:1}
+@font-face{font-family:'Alegreya';font-style:normal;font-weight:400;font-display:swap;src:url(fuentes/alegreya-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Alegreya';font-style:normal;font-weight:500;font-display:swap;src:url(fuentes/alegreya-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Alegreya';font-style:normal;font-weight:700;font-display:swap;src:url(fuentes/alegreya-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Alegreya';font-style:italic;font-weight:400;font-display:swap;src:url(fuentes/alegreya-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Alegreya Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fuentes/alegreya-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Alegreya Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fuentes/alegreya-sans-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Alegreya Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fuentes/alegreya-sans-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Alegreya Sans';font-style:normal;font-weight:800;font-display:swap;src:url(fuentes/alegreya-sans-latin-800-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16121f);--ink:light-dark(#211a2b,#f1ecf5);--soft:light-dark(#5d5468,#b9aec6);--line:light-dark(#ded8e4,#564a6b);--red:light-dark(#b01c2e,#ff8d8d);--now:light-dark(#fde9c8,#43304f);--z:1}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:calc(17px*var(--z))/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
@@ -15,38 +15,38 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;min-height:
 </style></head><body>
 <main id="home">
 <style>
-#hero{position:relative;color:#fff;overflow:hidden;min-height:min(660px,90vh);display:flex;background:linear-gradient(#24306b,#b7567a 55%,#ffb469)}
+#hero{position:relative;color:#fff;overflow:hidden;min-height:min(560px,82vh);display:flex;background:linear-gradient(#24306b,#b7567a 55%,#ffb469)}
 #hero[data-c=dia]{background:linear-gradient(#0f5ea8,#3f8fcb 60%,#9fd0e6)}#hero[data-c=tarde]{background:linear-gradient(#35205e,#a13a5c 55%,#f08a45)}#hero[data-c=noche]{background:linear-gradient(#0a0c26,#1d2254 65%,#3a3a78)}
-#hero svg{position:absolute;left:0;bottom:0;width:100%;height:64%}
+#esc{display:block;flex:1 1 170px;min-height:150px;max-height:320px;width:calc(100% + 40px);margin:8px -20px -6px;overflow:visible}
 #hero .w{position:relative;margin:0 auto;width:100%;display:flex;flex-direction:column;padding-block:14px 24px}
 #bar{display:flex;justify-content:space-between;align-items:center;gap:8px}#bar b{font-size:1.15em}
 #hero button{border-color:#ffffff88}#when{margin-top:26px;font-size:1.1em;font-weight:500}
 #hero h1{font:700 clamp(44px,calc(13vw*var(--z)),76px)/1 Alegreya,Georgia,serif;margin:4px 0 6px;overflow-wrap:anywhere}
-#hero #go{margin-top:auto;background:#fff;color:#2a1838;border:0;min-height:84px;font-size:1.55em;font-weight:800;border-radius:20px;box-shadow:0 6px 0 #0004}
-#go:disabled{opacity:.85}#load{height:6px;border-radius:3px;background:#fff5;margin-top:12px;overflow:hidden}#load i{display:block;height:100%;width:0;background:#fff}
-#msg{min-height:1.5em;margin-top:8px;text-align:center;font-weight:500;text-shadow:0 1px 3px #0009}
+#hero #go{position:relative;background:#fff;color:#2a1838;border:0;min-height:84px;font-size:1.55em;font-weight:800;border-radius:20px;box-shadow:0 6px 0 #0004}
+#go:disabled{opacity:.85}#load{position:relative;height:6px;border-radius:3px;background:#fff5;margin-top:12px;overflow:hidden}#load i{display:block;height:100%;width:0;background:#fff}
+#msg{position:relative;min-height:1.5em;margin-top:8px;text-align:center;font-weight:500;text-shadow:0 1px 3px #0009}
 </style>
 <section id="hero" data-c="dia">
-<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<circle id="sun" cx="300" cy="90" r="30" fill="#fff3cf"/>
-<path d="M-200 170Q-60 110 70 150T320 130T620 160V400H-200Z" fill="#1c1640" opacity=".35"/>
-<path d="M-200 200Q0 140 180 180T620 170V400H-200Z" fill="#1c1640" opacity=".55"/>
-<g fill="#17102e"><path d="M78 196V150L104 128L130 150V196Z"/><path d="M122 196V118L136 92L150 118V196Z"/><path d="M134.500 92V74h3v18zM129 79h14v3h-14z"/><path d="M-200 214Q60 176 240 204T620 196V400H-200Z"/></g>
-<path d="M97 196v-20a7 7 0 0 1 14 0v20zM132 132a4 4 0 0 1 8 0v10h-8z" fill="#ffd27a"/>
-</svg>
 <div class="w"><div id="bar"><b>Rezá conmigo</b><button id="optb">Opciones</button></div>
 <p id="when"></p><h1 id="name">Laudes</h1><p id="desc"></p>
+<svg id="esc" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<path d="M-3000 170H-200Q-60 110 70 150T320 130T620 160H3400V1400H-3000Z" fill="#1c1640" opacity=".35"/>
+<circle id="sun" cx="300" cy="90" r="30" fill="#fff3cf"/>
+<path d="M-3000 200H-200Q0 140 180 180T620 170H3400V1400H-3000Z" fill="#1c1640" opacity=".55"/>
+<g fill="#17102e"><path d="M78 196V150L104 128L130 150V196Z"/><path d="M122 196V118L136 92L150 118V196Z"/><path d="M134.500 92V74h3v18zM129 79h14v3h-14z"/><path d="M-3000 214H-200Q60 176 240 204T620 196H3400V1400H-3000Z"/></g>
+<path d="M97 196v-20a7 7 0 0 1 14 0v20zM132 132a4 4 0 0 1 8 0v10h-8z" fill="#ffd27a"/>
+</svg>
 <button id="go" disabled>Preparando…</button><div id="load"><i></i></div><p id="msg" role="status"></p></div></section>
 <style>
 #pick{padding-block:28px}#pick h2,#saint h2{font:700 1.6em/1.1 Alegreya,Georgia,serif}
 #hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(150px*var(--z))),1fr));gap:10px;margin-top:14px}
-#hours button{text-align:left;padding:12px 14px;line-height:1.2}#hours span{display:block;font-weight:400;font-size:.86em;color:var(--soft)}
+#hours button{text-align:left;padding:12px 14px;line-height:1.2;min-height:76px;display:flex;flex-direction:column;justify-content:center}#hours span{display:block;font-weight:400;font-size:.95em;color:var(--soft);margin-top:2px}#dl[aria-pressed=true]{background:#4b2560;border-color:#4b2560;color:#fff}
 #hours [aria-pressed=true]{background:#4b2560;border-color:#4b2560;color:#fff}#hours [aria-pressed=true] span{color:#e8d8f2}
 #day{display:flex;gap:8px;align-items:center;margin-top:18px}#day #dl{flex:1;text-align:center}
 #alt{margin-top:14px}#alt select{width:100%}select{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:8px;max-width:100%}
 #saint{background:#4b2560;color:#fff;padding-block:28px}#saint p{font:1.3em/1.35 Alegreya,Georgia,serif;margin-top:8px}#saint small{font:400 .72em "Alegreya Sans",sans-serif;display:block;color:#e8d8f2}
 #foot{font-size:15px;color:var(--soft);padding-block:24px}
-.simple #pick,.simple #saint,.simple #foot{display:none}.simple.more #pick{display:block}#autob{margin-top:16px;background:#ffc46b;color:#1d1028;border:0!important;min-height:60px;font-size:1.2em}#autob:disabled{display:none}#moreb{display:none;margin-top:16px;background:#17102e}.simple #moreb{display:block}
+.simple #pick,.simple #saint,.simple #foot{display:none}.simple.more #pick{display:block}#autob{position:relative;margin-top:16px;background:#ffc46b;color:#1d1028;border:0!important;min-height:60px;font-size:1.2em}#autob:disabled{display:none}#moreb{position:relative;display:none;margin-top:16px;background:#17102e}.simple #moreb{display:block}
 </style>
 <section id="pick" class="w"><h2>Elegí el rezo</h2><div id="hours"></div>
 <div id="day"><button id="prev" aria-label="Día anterior">Ayer</button><button id="dl">Hoy</button><button id="next" aria-label="Día siguiente">Mañana</button></div>
@@ -55,22 +55,22 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;min-height:
 <p id="foot" class="w">Versión de prueba para uso personal. Los textos vienen del proyecto abierto Breviarium y siguen la versión y el calendario de España; los santos de arriba son los del calendario argentino. No reemplaza al libro oficial. Las voces grabadas son artificiales.</p>
 </main>
 <style>
-#play{padding-bottom:200px}#top{position:sticky;top:0;background:var(--bg);border-bottom:1.5px solid var(--line);z-index:2}#top .w{display:flex;gap:8px;align-items:center;padding-block:8px}#top b{flex:1;text-align:center;line-height:1.1}
+#play{padding-bottom:200px}#top{position:sticky;top:0;background:var(--bg);border-bottom:1.5px solid var(--line);z-index:2}#top .w{display:flex;gap:8px;align-items:center;padding-block:8px}#top{font-size:17px}#top b{flex:1;text-align:center;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#top b small{display:block;font-weight:400;font-size:14px;color:var(--soft)}#top button{padding:6px 12px}
 #txt h2{font:700 1.25em/1.15 "Alegreya Sans",sans-serif;color:var(--red);margin:34px 0 8px}#txt h2 small{display:block;font-weight:400;color:var(--soft);font-size:.78em;margin-top:3px}
-.s{font:1.28em/1.42 Alegreya,Georgia,serif;white-space:pre-line;padding:7px 12px;margin:3px -12px;border-radius:10px;cursor:pointer;overflow-wrap:break-word}.s.R{font-weight:700}.s.A{font-style:italic}.s i{font-style:normal;color:var(--red);font-weight:700}.s.on{background:var(--now)}
-#ctl{position:fixed;inset:auto 0 0;background:#2a1838;color:#fff;z-index:3;padding:10px 0 max(14px,env(safe-area-inset-bottom))}#ctl .w{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:10px}#st{grid-column:1/-1;text-align:center;min-height:1.45em;font-size:17px}
-#ctl button,#car button{border-color:#ffffff55;font-size:17px;padding:6px}#ctl #pp{background:#fff;color:#2a1838;min-height:68px;font-size:22px;font-weight:800}
-#car{position:fixed;inset:0;background:#0b0812;color:#fff;z-index:9;display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;padding:16px;text-align:center}#car #cpp{background:#ffc46b;color:#1d1028;border:0;border-radius:32px;font-size:clamp(44px,14vw,84px);font-weight:800}#car #cs{font-size:30px;font-weight:700;line-height:1.1}#car div{display:grid;grid-template-columns:1fr 1fr;gap:14px}#car div button{min-height:110px;font-size:24px;border-radius:24px}
+html{scroll-padding-top:90px}#txt h2,.s{scroll-margin-top:90px;scroll-margin-bottom:220px}.s{font:1.35em/1.55 Alegreya,Georgia,serif;white-space:pre-line;padding:7px 12px;margin:3px -12px;border-radius:10px;cursor:pointer;overflow-wrap:break-word}.s.R{font-weight:500}.s.A{font-style:italic}.s i{font-style:normal;color:var(--red);font-weight:700}.s.on{background:var(--now)}
+#ctl{position:fixed;inset:auto 0 0;background:#2a1838;color:#fff;z-index:3;padding:10px 0 max(14px,env(safe-area-inset-bottom))}#ctl .w{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:10px}#st{grid-column:1/-1;text-align:center;min-height:1.45em;font-size:min(calc(19px*var(--z)),26px)}
+#ctl button,#car button{border-color:#ffffff55;font-size:min(calc(18px*var(--z)),24px);padding:6px}#ctl #pp{background:#fff;color:#2a1838;min-height:68px;font-size:22px;font-weight:800}
+#car{position:fixed;inset:0;background:#0b0812;color:#fff;z-index:9;display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;padding:16px;text-align:center}#car #cpp{background:#ffc46b;color:#1d1028;border:0;border-radius:32px;font-size:clamp(44px,14vw,84px);font-weight:800}#car #cs{font-size:34px;font-weight:700;line-height:1.15}#car #cs small{display:block;font-size:22px;font-weight:500;opacity:.8;margin-top:6px}#cpp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}#ci{font-size:1.6em;line-height:1}#cpp.on{background:#9be7a8!important}#carx{min-height:64px;font-size:20px!important}#car div{display:grid;grid-template-columns:1fr 1fr;gap:14px}#car div button{min-height:110px;font-size:24px;border-radius:24px}
 </style>
 <main id="play" hidden><div id="top"><div class="w"><button id="back">Volver</button><b id="pt"></b><button id="carb">Modo auto</button></div></div>
 <div id="txt" class="w"></div>
-<div id="ctl"><div class="w"><p id="st" role="status"></p><button id="pb">Atrás</button><button id="pp">Rezar</button><button id="nb">Adelante</button></div></div></main>
-<section id="car" hidden aria-label="Modo auto"><button id="carx">Salir del modo auto</button><p id="cs"></p><button id="cpp">Rezar</button><div><button id="cb">Parte anterior</button><button id="cn">Parte siguiente</button></div></section>
+<div id="ctl"><div class="w"><p id="st" role="status"></p><button id="pb">◂ Atrás</button><button id="pp">Rezar</button><button id="nb">Adelante ▸</button></div></div></main>
+<section id="car" hidden aria-label="Modo auto"><button id="carx">Salir del modo auto</button><p id="cs"></p><button id="cpp"><span id="ci" aria-hidden="true">▶</span><span id="cl">Rezar</span></button><div><button id="cb">Parte anterior</button><button id="cn">Parte siguiente</button></div></section>
 <style>
-dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);width:min(560px,calc(100% - 24px));max-height:88vh;overflow:auto;padding:20px}dialog::backdrop{background:#0009}dialog h2{font:700 1.6em/1.1 Alegreya,serif}
-.o{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}.o label{font-weight:700}.o small{color:var(--soft);font-size:.88em}.ck{grid-template-columns:1fr auto;align-items:center}.ck small{grid-column:1/-1}.ck input{width:30px;height:30px;accent-color:#7a3c9c}#ok{width:100%;margin-top:16px;background:#4b2560;color:#fff;border:0;min-height:56px}#try{justify-self:start;margin-top:6px}
+dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);width:min(560px,calc(100% - 24px));max-height:88vh;overflow:auto;padding:0 20px}#oht{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:16px 0 8px;z-index:1}#oh:focus{outline:none}#okx{width:52px;font-size:22px;padding:0}#mas summary{min-height:52px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--soft)}#ok{position:sticky;bottom:12px;box-shadow:0 -10px 14px var(--bg)}dialog::backdrop{background:#0009}dialog h2{font:700 1.6em/1.1 Alegreya,serif}
+.o{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}.o label{font-weight:700}.o small{color:var(--soft);font-size:.88em}.ck{grid-template-columns:1fr auto;align-items:center}.ck small{grid-column:1/-1}.ck input{width:30px;height:30px;accent-color:#7a3c9c}#ok{width:100%;margin:16px 0 12px;background:#4b2560;color:#fff;border:0;min-height:56px}#try{justify-self:start;margin-top:6px}
 </style>
-<dialog id="opt" aria-labelledby="oh"><h2 id="oh">Opciones</h2><div id="ol"></div><p style="margin-top:14px"><a href="muestras/">Escuchar las voces disponibles</a></p><button id="ok">Listo</button></dialog>
+<dialog id="opt" aria-labelledby="oh"><div id="oht"><h2 id="oh" tabindex="-1" autofocus>Opciones</h2><button id="okx" aria-label="Cerrar">✕</button></div><div id="ol"></div><details id="mas"><summary>Más opciones</summary><div id="ol2"></div><p style="margin:14px 0"><a href="muestras/">Escuchar las voces disponibles</a></p></details><button id="ok">Listo</button></dialog>
 <script type="module">
 import{S,H,iso,usar,feria,elegir,fetchHour,build,cut}from'./rezo.js';
 const $=i=>document.getElementById(i),CDN='https://cdn.jsdelivr.net/npm/breviarium@3.2.1/dist/';
@@ -83,7 +83,7 @@ const OPT=[['letra','Tamaño de la letra',[['1','Normal'],['1.2','Grande'],['1.4
 ['modo','Cómo rezamos',[['todo','La app lee todo'],['resp','Yo contesto las respuestas'],['coro','A dos coros: una estrofa la app, una yo']],'Cuando te toca a vos, la app hace silencio y después sigue sola.'],
 ['vel','Velocidad de la voz',[['0.8','Pausada'],['0.92','Tranquila'],['1','Normal'],['1.15','Rápida']]],
 ['voz','Voz',[['auto','Grabada (la mejor)'],['cel','La del teléfono']],'Si un rezo no está grabado, lo lee el teléfono.'],
-['nom','Voz del teléfono: cuál',[['','La que elija el teléfono']],'Probá varias: algunas suenan mejor que otras.'],
+['nom','Voz del teléfono (si no hay grabación)',[['','La que elija el teléfono']],'Probá varias: algunas suenan mejor que otras.'],
 ['acento','Voz grabada',[['ar1','Daniela (Argentina)'],['mx','Voz de México, muy clara'],['es','Voces de España']]],
 ['titulos','Anunciar cada parte',0,'Dice "Himno", "Primer salmo", etcétera. Ayuda cuando no mirás la pantalla.'],
 ['solo','Empezar a rezar apenas se abre',0,'Para el auto: decís "Hey Google, abrí Rezá conmigo" y arranca. Hace falta tener la app instalada en la pantalla de inicio.'],
@@ -120,32 +120,35 @@ const pista=()=>P&&(P.audio[cfg.acento]||Object.values(P.audio)[0]);
 async function preparar(p){const a=pista();if(!a||playing||!$('play').hidden)return;const u='dia/'+a.f;AU.src=bajados[a.f]||u;AU.playbackRate=+cfg.vel;const b=await bajar(a.f);if(b&&P===p&&pista()===a&&!playing&&$('play').hidden)AU.src=b;
  if(navigator.connection?.type=='wifi'&&!navigator.connection.saveData)for(const x of Object.values(dias[iso(day())]||{}))await bajar((x.audio[cfg.acento]||Object.values(x.audio)[0]).f)}
 /* ---- inicio ---- */
+const esFecha=t=>!t||/^\s*\d{1,2} de [a-záéíóú]+\s*$/i.test(t)||/^(lunes|martes|miércoles|jueves|viernes|sábado|domingo)\b/i.test(t)&&!/semana|tiempo/i.test(t);
+const descr=t=>{if(!esFecha(t))return t;const L=SANTOS[iso(day())]||[];const x=L.find(y=>/^[SFMD]/.test(y))||L[0];return x?x.slice(1):''};
 const fd=d=>d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
 const btn=()=>{$('autob').disabled=false;$('go').textContent='Rezar '+H[hour][0].toLowerCase().replace('evangelio','el Evangelio').replace('oficio','el oficio')};
 $('hours').innerHTML=Object.entries(H).map(([k,v])=>`<button data-h="${k}">${v[0]}<span>${v[1]}</span></button>`).join('');
 $('hours').onclick=e=>{const b=e.target.closest('button');if(b){hour=b.dataset.h;auto=false;refresh();scrollTo({top:0,behavior:'smooth'})}};
 $('name').insertAdjacentHTML('afterend','');$('load').insertAdjacentHTML('beforebegin','<button id="autob" disabled>Rezar en el auto</button><button id="moreb">Elegir otro rezo</button>');
-$('autob').onclick=async()=>{await $('go').onclick();if(seq.length&&!$('play').hidden){$('car').hidden=false;ui()}};
+$('autob').onclick=async()=>{await $('go').onclick();if(seq.length&&!$('play').hidden)$('carb').onclick()};
 new MutationObserver(()=>$('autob').disabled=$('go').disabled||!(S.lib&&opts.length||P)).observe($('go'),{attributes:true,attributeFilter:['disabled']});
 $('moreb').onclick=()=>{document.body.classList.add('more');$('pick').scrollIntoView({behavior:'smooth'})};
 let rq=0;async function refresh(){const id=++rq,d=day();hour??=sug();
- $('hero').dataset.c=sky(hour);const sun={alba:[310,140,32],dia:[310,70,26],tarde:[320,158,36],noche:[315,66,18]}[sky(hour)];['cx','cy','r'].forEach((a,i)=>$('sun').setAttribute(a,sun[i]));
- $('name').textContent=H[hour][0];$('when').textContent=fd(d).replace(/^./,x=>x.toUpperCase());$('dl').textContent=off?'Volver a hoy':'Hoy';$('prev').textContent=off?'◂ Un día':'◂ Ayer';$('next').textContent=off?'Un día ▸':'Mañana ▸';
+ $('hero').dataset.c=sky(hour);const sun={alba:[312,112,30],dia:[310,62,26],tarde:[318,104,34],noche:[315,60,18]}[sky(hour)];['cx','cy','r'].forEach((a,i)=>$('sun').setAttribute(a,sun[i]));
+ $('name').textContent=H[hour][0];$('when').textContent=fd(d).replace(/^./,x=>x.toUpperCase());$('dl').textContent=off?'Volver a hoy':'Hoy';$('prev').textContent=off?'◂ Día anterior':'◂ Ayer';$('next').textContent=off?'Día siguiente ▸':'Mañana ▸';$('dl').setAttribute('aria-pressed',!off);
  document.querySelectorAll('#hours button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h==hour));
  const L=SANTOS[iso(d)]||[];$('sh').textContent=L.length>1?'Los santos del día':L.length&&/^[DS]/.test(L[0])?'Hoy celebramos':'El santo del día';if(off)$('sh').textContent=$('sh').textContent.replace('Hoy celebramos','Se celebra');
  $('sl').replaceChildren(...(L.length?L:['WNo hay memoria propia en el calendario argentino.']).map(x=>{const p=document.createElement('p');p.textContent=x.slice(1);const t={S:'Solemnidad',F:'Fiesta',M:'Memoria',O:'Memoria libre',D:'Domingo'}[x[0]];if(t){const s=document.createElement('small');s.textContent=t;p.append(s)}return p}));
  const k=iso(d),q=cfg.voz=='cel'||cfg.invit&&hour=='laudes'?null:(await pack(k))?.[hour]||null;if(id!=rq)return;
- if(q){if(P!==q||!AU.src){P=q;preparar(q)}else if(!AU.src.includes('blob'))preparar(q);$('desc').textContent=q.nota||q.fiesta;$('msg').textContent='';$('load').style.visibility='hidden';btn();$('go').disabled=false}else P=null;
+ if(q){if(P!==q||!AU.src){P=q;preparar(q)}else if(!AU.src.includes('blob'))preparar(q);$('desc').textContent=q.nota||descr(q.fiesta);$('msg').textContent='';$('load').style.visibility='hidden';btn();$('go').disabled=false}else P=null;
  if(!S.lib){if(!q){$('load').style.visibility='';$('go').disabled=true;$('go').textContent='Preparando…';if(fallo)sinTextos()}$('alt').hidden=true;return}
  if(!q)$('go').disabled=true;if(!q)$('go').textContent='Preparando…';if(!q)$('msg').textContent='';
  let r;try{r=await fetchHour(hour,d)}catch(e){console.error(e);r={list:[],info:{}}}if(id!=rq)return;
- data=r;opts=r.list;$('desc').textContent=r.note||r.info.celebration||'';
+ data=r;opts=r.list;$('desc').textContent=r.note||descr(r.info.celebration||'');
  $('alt').hidden=opts.length<2;let n=0;$('alts').replaceChildren(...opts.map((x,i)=>new Option(feria(x)?'La feria del día':(i?'Otra memoria ':r.info.celebration||'La memoria'),i)));
  $('alts').value=String(elegir(opts,L));
  if(q)return;
  if(!opts.length){$('go').textContent='No está disponible';$('msg').textContent='Falta este rezo en la base para ese día. Probá con otro.';return}
  btn();$('go').disabled=false}
-$('prev').onclick=()=>{off--;refresh()};$('next').onclick=()=>{off++;refresh()};$('dl').onclick=()=>{off=0;refresh()};
+const subir=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('prev').onclick=()=>{off--;refresh();subir()};$('next').onclick=()=>{off++;refresh();subir()};$('dl').onclick=()=>{off=0;refresh();subir()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(auto&&$('play').hidden&&!off&&hour!=sug()){hour=sug();refresh()}if(playing)wake()}});
 /* ---- voz ---- */
 let okL='',tok=0,playing=false,at=0,seq=[],els=[];
@@ -164,28 +167,30 @@ let lock=null;const wake=async()=>{try{lock=await navigator.wakeLock.request('sc
 /* ---- reproductor ---- */
 const words=t=>t.split(/\s+/).length;
 const mine=s=>cfg.modo!='todo'&&(s.who=='R'||cfg.modo=='coro'&&s.coro);
-const ui=t=>{const l=playing?'Pausa':at?'Seguir':'Rezar';$('pp').textContent=$('cpp').textContent=l;const s=seq[at];$('cs').textContent=s?s.sec:'';$('st').textContent=t??(s?s.sec:'')};
+const ui=t=>{const l=playing?'Pausa':at?'Seguir':'Rezar';$('pp').textContent=l;$('cl').textContent=l;$('ci').textContent=playing?'❚❚':'▶';$('cpp').classList.toggle('on',!playing);const s=seq[at];auto2(s);$('st').textContent=t??(s?s.sec:'')};
+const partes=()=>{let n=0,i=0,ls;seq.forEach((x,j)=>{if(x.sec!=ls){n++;ls=x.sec}if(j==at)i=n});return[i,n]};
+const auto2=(s,extra)=>{const [i,n]=partes(),m=document.createElement('small');m.textContent=s?(s.sec+' · parte '+i+' de '+n):'';$('cs').replaceChildren(extra||H[hour]?.[0]||'',m)};
 function mark(){els.forEach((e,i)=>e.classList.toggle('on',i==at));els[at]?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 const aud=()=>!!(usaAudio&&P);let usaAudio=false;
 const cues=()=>pista().cue;
 function tic(){if(!aud()||!playing)return;const t=AU.currentTime,c=cues();let i=at;if(t<c[i][0]||c[i+1]&&t>=c[i+1][0]){i=0;while(c[i+1]&&c[i+1][0]<=t)i++;at=i;mark();ui()}
  const s=seq[at];if(!cfg.titulos&&c[at][1]-c[at][0]>.5&&t<c[at][1]-.3){AU.currentTime=c[at][1];return}
- const m=mine(s)&&t>=c[at][1]-.05;if(AU.muted!=m){AU.muted=m;m?(ui('Te toca a vos'),$('cs').textContent='Te toca a vos'):ui()}}
+ const m=mine(s)&&t>=c[at][1]-.05;if(AU.muted!=m){AU.muted=m;m?(ui('Te toca a vos'),auto2(seq[at],'Te toca a vos')):ui()}}
 AU.ontimeupdate=tic;setInterval(tic,120);
 AU.onpause=()=>{if(aud()&&playing&&!AU.ended){playing=false;ui()}};AU.onplay=()=>{if(aud()){playing=true;ui()}};
 AU.onended=()=>{if(aud())fin()};
 AU.onerror=()=>{if(aud()&&playing){const b=pista().f;usaAudio=false;console.warn('audio',b);$('st').textContent='No pude bajar la grabación. Sigo con la voz del teléfono.';run()}};
-const fin=()=>{playing=false;at=0;AU.muted=false;if(aud())try{AU.currentTime=0}catch{}lock?.release?.();ui('Terminamos. Que Dios te bendiga.');$('pp').textContent=$('cpp').textContent='Rezar de nuevo';$('cs').textContent='Terminamos'};
+const fin=()=>{playing=false;at=0;els.forEach(e=>e.classList.remove('on'));AU.muted=false;if(aud())try{AU.currentTime=0}catch{}lock?.release?.();ui('Terminamos. Que Dios te bendiga.');$('pp').textContent=$('cl').textContent='Rezar de nuevo';$('ci').textContent='▶';$('cpp').classList.add('on');$('cs').replaceChildren('Terminamos')};
 try{const ms=navigator.mediaSession;for(const [a,f] of [['play',()=>run()],['pause',()=>stop()],['previoustrack',()=>jump(-1)],['nexttrack',()=>jump(1)]])ms.setActionHandler(a,f)}catch{}
 async function run(){hush();if(aud()){playing=true;wake();AU.playbackRate=+cfg.vel;ui();try{navigator.mediaSession.metadata=new MediaMetadata({title:H[hour][0],artist:'Rezá conmigo',album:$('when').textContent,artwork:[{src:'icono-512.png',sizes:'512x512',type:'image/png'}]})}catch{}
-  try{await AU.play()}catch(e){if(e.name=='AbortError'){await sleep(300);if(playing&&AU.paused&&aud())try{await AU.play()}catch{playing=false;ui()}return}if(e.name=='NotAllowedError'){playing=false;ui('Tocá Rezar para empezar.');$('cs').textContent='Tocá para empezar'}}return}
+  try{await AU.play()}catch(e){if(e.name=='AbortError'){await sleep(300);if(playing&&AU.paused&&aud())try{await AU.play()}catch{playing=false;ui()}return}if(e.name=='NotAllowedError'){playing=false;ui('Tocá Rezar para empezar.');auto2(seq[at],'Tocá para empezar')}}return}
  const k=tok;playing=true;wake();ui();
  try{while(at<seq.length){const s=seq[at];mark();ui();
   if(cfg.titulos&&s.say){await voice(s.say+'.','V',k);if(k!=tok)return;await sleep(500);if(k!=tok)return}
-  if(mine(s)){ui('Te toca a vos');$('cs').textContent='Te toca a vos';await sleep(1300+words(s.text)*430/+cfg.vel)}else await voice(s.text,s.who,k);
+  if(mine(s)){ui('Te toca a vos');auto2(seq[at],'Te toca a vos');await sleep(1300+words(s.text)*430/+cfg.vel)}else await voice(s.text,s.who,k);
   if(k!=tok)return;await sleep(s.rest||(seq[at+1]?.sec!=s.sec?1400:450));if(k!=tok)return;at++}
   fin()}
- catch(e){if(k!=tok)return;playing=false;console.warn(e);ui(e.message=='sinvoz'||e.message=='language-unavailable'?'No encontré una voz en este teléfono. Abrí la página en Chrome.':'Se cortó la voz. Tocá Seguir.');$('cs').textContent=$('st').textContent}}
+ catch(e){if(k!=tok)return;playing=false;console.warn(e);ui(e.message=='sinvoz'||e.message=='language-unavailable'?'No encontré una voz en este teléfono. Abrí la página en Chrome.':'Se cortó la voz. Tocá Seguir.');$('cs').replaceChildren($('st').textContent)}}
 const stop=()=>{hush();playing=false;if(aud())AU.pause();lock?.release?.();ui()};
 const tog=()=>playing?stop():run();
 const go=i=>{const p=playing;hush();at=Math.max(0,Math.min(seq.length-1,i));if(aud())AU.currentTime=cues()[at][0]+.01;mark();p?run():ui()};
@@ -193,11 +198,14 @@ const jump=d=>{if(d>0){const i=seq.findIndex((s,j)=>j>at&&s.sec!=seq[j-1].sec);i
 $('go').onclick=async()=>{if(fallo&&!P)return location.reload();const n=$('alt').hidden?null:+$('alts').value;usaAudio=!!P&&(n===null||n==P.cual);if(usaAudio){seq=P.segs;try{AU.currentTime=0}catch{}AU.muted=false}else{if(!opts.length)return;seq=await build(hour,opts[n||0],data.info,day(),cfg)}at=0;els=[];const f=document.createDocumentFragment();let ls='';
  seq.forEach((s,i)=>{if(s.sec!=ls){const h=document.createElement('h2');h.textContent=ls=s.sec;if(s.sub){const m=document.createElement('small');m.textContent=s.sub;h.append(m)}f.append(h)}
   const p=document.createElement('p');p.className='s '+s.who+' '+s.k;if(s.k=='A'||s.who=='R'){const r=document.createElement('i');r.textContent=s.k=='A'?'Ant. ':'R. ';p.append(r)}p.append(s.text);p.onclick=()=>go(i);els.push(p);f.append(p)});
- $('txt').replaceChildren(f);$('home').hidden=true;$('play').hidden=false;const min=usaAudio?Math.round(pista().dur/60/+cfg.vel):Math.round(seq.reduce((a,s)=>a+words(s.text)/(2.6*+cfg.vel)+(s.rest||700)/1000,0)/60);$('pt').textContent=H[hour][0]+' · '+Math.max(1,min)+' min';scrollTo(0,0);run()};
-$('back').onclick=()=>{stop();$('play').hidden=true;$('home').hidden=false;scrollTo(0,0)};
+ $('txt').replaceChildren(f);if(!history.state?.v)history.pushState({v:'rezo'},'');$('home').hidden=true;$('play').hidden=false;const min=usaAudio?Math.round(pista().dur/60/+cfg.vel):Math.round(seq.reduce((a,s)=>a+words(s.text)/(2.6*+cfg.vel)+(s.rest||700)/1000,0)/60);{const m=document.createElement('small');m.textContent='unos '+Math.max(1,min)+' minutos';$('pt').replaceChildren(H[hour][0],m)}scrollTo(0,0);run()};
+const cerrar=()=>{stop();$('car').hidden=true;$('play').hidden=true;$('home').hidden=false;scrollTo(0,0)};
+$('back').onclick=()=>history.state?.v?history.go(history.state.v=='auto'?-2:-1):cerrar();
+addEventListener('popstate',()=>{if(!$('car').hidden&&history.state?.v!='auto'){$('car').hidden=true;mark();if(history.state?.v=='rezo')return}if(!$('play').hidden&&!history.state?.v)cerrar()});
 $('pp').onclick=$('cpp').onclick=tog;$('pb').onclick=$('cb').onclick=()=>jump(-1);$('nb').onclick=$('cn').onclick=()=>jump(1);
-$('carb').onclick=()=>{$('car').hidden=false;ui()};$('carx').onclick=()=>{$('car').hidden=true;mark()};
-$('optb').onclick=()=>{lv();fillV();$('opt').showModal()};$('ok').onclick=()=>{hush();$('opt').close()};
+$('carb').onclick=()=>{if(history.state?.v!='auto')history.pushState({v:'auto'},'');$('car').hidden=false;ui()};$('carx').onclick=()=>history.state?.v=='auto'?history.back():($('car').hidden=true,mark());
+$('optb').onclick=()=>{lv();fillV();$('opt').showModal()};$('ok').onclick=$('okx').onclick=()=>{hush();$('opt').close()};
+for(const k of ['voz','nom','titulos','invit'])$('ol2').append($('o-'+k).closest('.o'));
 $('try').onclick=async()=>{hush();const k=tok;$('tm').textContent='Hablando…';try{await voice('Dios mío, ven en mi auxilio.','V',k);await voice('Señor, date prisa en socorrerme.','R',k);$('tm').textContent='Si la escuchaste bien, ya está.'}catch(e){$('tm').textContent='No pude hacer sonar la voz ('+(e.why||'este navegador no tiene voz')+'). Abrila en Chrome y revisá el volumen multimedia.'}};
 apply();const pedido=new URLSearchParams(location.search).get('rezo');if(H[pedido]){hour=pedido;auto=false}
 /* Arranque solo: usa las grabaciones; la voz del telefono no puede empezar sin un toque. */

@@ -1,5 +1,5 @@
 // Guarda la pagina para que abra sin senal. Los audios los guarda la propia pagina.
-const C='app-1';
+const C='app-2';
 self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.pathname.endsWith('.mp3'))return;
  const propio=u.origin==location.origin;if(!propio&&!/cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com/.test(u.host))return;
