@@ -16,8 +16,9 @@ def mp3ida(wv):  # como en la app: a mp3 y de vuelta
     m=subprocess.run(["ffmpeg","-v","error","-i","-","-ar","24000","-ac","1","-c:a","libmp3lame","-b:a","48k","-f","mp3","-"],input=wv,capture_output=True).stdout
     return m
 def oir(data,fmt):
-    p=f"/tmp/x.{fmt}"; open(p,"wb").write(data)
-    seg,_=W.transcribe(p,language="es",beam_size=5,vad_filter=False)
+    import numpy as np
+    pcm=subprocess.run(["ffmpeg","-v","error","-i","-","-ar","16000","-ac","1","-f","f32le","-"],input=data,capture_output=True).stdout
+    seg,_=W.transcribe(np.frombuffer(pcm,np.float32),language="es",beam_size=5,vad_filter=False)
     return " ".join(s.text.strip() for s in seg)
 for nombre,a in ajustes.items():
     print("==",nombre,a)
