@@ -3,13 +3,14 @@ import io, wave, subprocess, itertools, sys, os, json
 from piper_tts import PiperVoice, SynthesisConfig
 from faster_whisper import WhisperModel
 D="cache/voces"; os.makedirs(D, exist_ok=True)
-subprocess.run([sys.executable,"-m","piper_tts.download_voices","--download-dir",D,"es_AR-daniela-high"],check=True)
-v=PiperVoice.load(f"{D}/es_AR-daniela-high.onnx")
 W=WhisperModel("small",device="cpu",compute_type="int8")
-textos=["Amén.","Amén. Aleluya.","Aleluya.","Por los siglos de los siglos. Amén.","Por los siglos de los siglos, amén.","Himno.","Ahora, el himno.","Cristo ha resucitado, aleluya.","Dios mío, ven en mi auxilio."]
-ajustes={"actual":dict(length_scale=1.16),"lento":dict(length_scale=1.35),"estable":dict(length_scale=1.16,noise_scale=0.4,noise_w_scale=0.4),"estable+lento":dict(length_scale=1.3,noise_scale=0.4,noise_w_scale=0.4),"muy estable":dict(length_scale=1.2,noise_scale=0.25,noise_w_scale=0.25)}
-def wav(t,a):
-    b=io.BytesIO()
+textos=["Amén.","amén","Amén, amén.","A mén.","Ammén.","Ahmén.","Aleluya.","Aleluia.","Alelulla.","Aleluyá.","Ale luya.","Aleluya, aleluya.","Himno.","Ímno.","El himno.","Rezamos el himno.","Primer salmo.","Preces.","Responsorio.","Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos, amén.","Te damos gracias, Señor, aleluya."]
+voces={}
+for n in ["es_AR-daniela-high","es_MX-claude-high"]:
+    subprocess.run([sys.executable,"-m","piper_tts.download_voices","--download-dir",D,n],check=True); voces[n]=PiperVoice.load(f"{D}/{n}.onnx")
+ajustes={n+" "+k:(voces[n],a) for n in voces for k,a in {"1.16":dict(length_scale=1.16),"1.3":dict(length_scale=1.3)}.items()}
+def wav(t,va):
+    v,a=va; b=io.BytesIO()
     with wave.open(b,"wb") as w: v.synthesize_wav(t,w,syn_config=SynthesisConfig(sentence_silence=0.3,**a))
     return b.getvalue()
 def mp3ida(wv):  # como en la app: a mp3 y de vuelta
@@ -21,6 +22,6 @@ def oir(data,fmt):
     seg,_=W.transcribe(np.frombuffer(pcm,np.float32),language="es",beam_size=5,vad_filter=False)
     return " ".join(s.text.strip() for s in seg)
 for nombre,a in ajustes.items():
-    print("==",nombre,a)
+    print("==",nombre)
     for t in textos:
-        w=wav(t,a); print(f"  {t!r:42} -> {oir(w,'wav')!r}  | mp3: {oir(mp3ida(w),'mp3')!r}")
+        w=wav(t,a); print(f"  {t[:40]!r:44} -> {oir(w,'wav')!r}")
