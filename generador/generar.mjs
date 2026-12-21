@@ -12,9 +12,12 @@ const mudo=Buffer.alloc(144);mudo.set([0xff,0xf3,0x64,0xc4]);const silencio=ms=>
 const limpiar=b=>{let i=0;if(b.toString('latin1',0,3)=='ID3')i=10+(b[6]<<21|b[7]<<14|b[8]<<7|b[9]);while(i<b.length-1&&!(b[i]==0xff&&(b[i+1]&0xe0)==0xe0))i++;b=b.subarray(i);return b.subarray(0,b.length-b.length%144)};
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 let letras=0,pedidos=0,last=0;
+// Como pronuncia mejor la voz libre (probado con un reconocedor de voz). Solo cambia el audio.
+const TIT={Himno:'El himno',Preces:'Las preces',Responsorio:'El responsorio',Cántico:'El cántico',Padrenuestro:'El Padrenuestro',Invitatorio:'El invitatorio'};
+const oral=t=>AZURE?t:t.replace(/\.\s+(Amén|Aleluya)\b/g,(m,w)=>', '+w.toLowerCase()).replace(/\bam[eé]n\b/gi,m=>(m[0]=='A'?'A':'a')+'mmén').replace(/\baleluya\b/gi,m=>(m[0]=='A'?'A':'a')+'leluia');
 let py,cola=[];
 function libre(t,voz,f){if(!py){py=spawn('python3',[R+'/generador/voz_libre.py'],{stdio:['pipe','pipe','inherit'],env:{...process.env,VOCES:process.env.VOCES||CA+'/voces'}});createInterface({input:py.stdout}).on('line',l=>cola.shift()?.ok(JSON.parse(l)));const cae=()=>{for(const c of cola.splice(0))c.no(Object.assign(Error('Se cerro el programa de voz libre.'),{fatal:1}))};py.on('exit',cae);py.on('error',cae)}
- return new Promise((ok,no)=>{cola.push({ok,no});const [n,v]=voz.split('@');py.stdin.write(JSON.stringify({t,voz:n,f,escala:(t.length<12?1.4:t.length<30?1.25:1)/((1+parseFloat(C.velocidad)/100)*(+v||1))})+'\n')})}
+ return new Promise((ok,no)=>{cola.push({ok,no});const [n,v]=voz.split('@');py.stdin.write(JSON.stringify({t,voz:n,f,escala:1/((1+parseFloat(C.velocidad)/100)*(+v||1))})+'\n')})}
 async function decir(t,voz){const f=CA+'/'+createHash('sha1').update([voz,C.velocidad,t,'v2'].join('|')).digest('hex')+'.mp3';if(fs.existsSync(f))return fs.readFileSync(f);
  if(!AZURE){const r=await libre(t,voz,f+'.tmp.mp3');if(r.error)throw Error('Voz libre: '+r.error);const b=limpiar(fs.readFileSync(f+'.tmp.mp3'));fs.rmSync(f+'.tmp.mp3');if(!b.length)throw Error('audio vacio');fs.writeFileSync(f,b);letras+=t.length;pedidos++;return b}
  const body=`<speak version='1.0' xml:lang='${voz.slice(0,5)}'><voice name='${voz}'><prosody rate='${C.velocidad}'>${esc(t)}</prosody></voice></speak>`;
@@ -32,8 +35,8 @@ for(let n=0;n<C.dias&&!corte;n++){const D=new Date(y,m-1,d+n,12),k=z.iso(D),P={}
   const q=await z.fetchHour(h,D);if(!q.list.length){console.log(k,h,'sin textos');continue}
   const i=z.elegir(q.list,SAN[k]),segs=await z.build(h,q.list[i],q.info,D),A={};
   for(const ac of C.acentos){const [v1,v2]=VOCES[ac],B=[];let by=0,cue=[];const put=b=>{B.push(b);by+=b.length};put(silencio(400));
-   for(const [j,s] of segs.entries()){cue.push(by/6000);if(s.say){put(silencio(300));put(await decir(s.say+'.',v1));put(silencio(900))}
-    const t0=by/6000;for(const [x,p] of z.hablar(s.text).split(/,?\s*\b(aleluya|amén)\b[.,;:!¡]*\s*/i).entries()){const t=p.trim();if(!t)continue;if(x%2){put(silencio(250));put(await decir(t[0].toUpperCase()+t.slice(1).toLowerCase()+'.',s.who=='R'||s.coro?v2:v1));put(silencio(250))}else put(await decir(t,s.who=='R'||s.coro?v2:v1))}(cue[j]=[+cue[j].toFixed(2),+t0.toFixed(2),+(by/6000).toFixed(2)]);
+   for(const [j,s] of segs.entries()){cue.push(by/6000);if(s.say){put(silencio(300));put(await decir(oral(TIT[s.say]||s.say)+'.',v1));put(silencio(900))}
+    const t0=by/6000;put(await decir(oral(z.hablar(s.text)),s.who=='R'||s.coro?v2:v1));(cue[j]=[+cue[j].toFixed(2),+t0.toFixed(2),+(by/6000).toFixed(2)]);
     put(silencio(s.rest||(segs[j+1]&&segs[j+1].sec!=s.sec?1800:650)))}
    const buf=Buffer.concat(B),f=`${k}-${h}-${ac}-${createHash('sha1').update(buf).digest('hex').slice(0,8)}.mp3`;fs.writeFileSync(OUT+'/'+f,buf);A[ac]={f,cue,dur:Math.round(by/6000)}}
   P[h]={cual:i,nota:q.note,fiesta:q.info.celebration||'',segs:segs.map(({text,who,k,sec,sub,coro})=>({text,who,k,sec,sub,...(coro?{coro:1}:{})})),audio:A};hechos++;
