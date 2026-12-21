@@ -14,8 +14,8 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 let letras=0,pedidos=0,last=0;
 let py,cola=[];
 function libre(t,voz,f){if(!py){py=spawn('python3',[R+'/generador/voz_libre.py'],{stdio:['pipe','pipe','inherit'],env:{...process.env,VOCES:process.env.VOCES||CA+'/voces'}});createInterface({input:py.stdout}).on('line',l=>cola.shift()?.ok(JSON.parse(l)));const cae=()=>{for(const c of cola.splice(0))c.no(Object.assign(Error('Se cerro el programa de voz libre.'),{fatal:1}))};py.on('exit',cae);py.on('error',cae)}
- return new Promise((ok,no)=>{cola.push({ok,no});const [n,v]=voz.split('@');py.stdin.write(JSON.stringify({t,voz:n,f,escala:1/((1+parseFloat(C.velocidad)/100)*(+v||1))})+'\n')})}
-async function decir(t,voz){const f=CA+'/'+createHash('sha1').update([voz,C.velocidad,t].join('|')).digest('hex')+'.mp3';if(fs.existsSync(f))return fs.readFileSync(f);
+ return new Promise((ok,no)=>{cola.push({ok,no});const [n,v]=voz.split('@');py.stdin.write(JSON.stringify({t,voz:n,f,escala:(t.length<30?1.25:1)/((1+parseFloat(C.velocidad)/100)*(+v||1))})+'\n')})}
+async function decir(t,voz){const f=CA+'/'+createHash('sha1').update([voz,C.velocidad,t,'v2'].join('|')).digest('hex')+'.mp3';if(fs.existsSync(f))return fs.readFileSync(f);
  if(!AZURE){const r=await libre(t,voz,f+'.tmp.mp3');if(r.error)throw Error('Voz libre: '+r.error);const b=limpiar(fs.readFileSync(f+'.tmp.mp3'));fs.rmSync(f+'.tmp.mp3');if(!b.length)throw Error('audio vacio');fs.writeFileSync(f,b);letras+=t.length;pedidos++;return b}
  const body=`<speak version='1.0' xml:lang='${voz.slice(0,5)}'><voice name='${voz}'><prosody rate='${C.velocidad}'>${esc(t)}</prosody></voice></speak>`;
  for(let i=0;;i++){await sleep(Math.max(0,last+GAP-Date.now()));last=Date.now();
@@ -32,9 +32,9 @@ for(let n=0;n<C.dias&&!corte;n++){const D=new Date(y,m-1,d+n,12),k=z.iso(D),P={}
   const q=await z.fetchHour(h,D);if(!q.list.length){console.log(k,h,'sin textos');continue}
   const i=z.elegir(q.list,SAN[k]),segs=await z.build(h,q.list[i],q.info,D),A={};
   for(const ac of C.acentos){const [v1,v2]=VOCES[ac],B=[];let by=0,cue=[];const put=b=>{B.push(b);by+=b.length};put(silencio(400));
-   for(const [j,s] of segs.entries()){cue.push(by/6000);if(s.say){put(await decir(s.say+'.',v1));put(silencio(600))}
+   for(const [j,s] of segs.entries()){cue.push(by/6000);if(s.say){put(silencio(300));put(await decir(s.say+'.',v1));put(silencio(900))}
     const t0=by/6000;put(await decir(z.hablar(s.text),s.who=='R'||s.coro?v2:v1));(cue[j]=[+cue[j].toFixed(2),+t0.toFixed(2),+(by/6000).toFixed(2)]);
-    put(silencio(s.rest||(segs[j+1]&&segs[j+1].sec!=s.sec?1500:450)))}
+    put(silencio(s.rest||(segs[j+1]&&segs[j+1].sec!=s.sec?1800:650)))}
    const buf=Buffer.concat(B),f=`${k}-${h}-${ac}-${createHash('sha1').update(buf).digest('hex').slice(0,8)}.mp3`;fs.writeFileSync(OUT+'/'+f,buf);A[ac]={f,cue,dur:Math.round(by/6000)}}
   P[h]={cual:i,nota:q.note,fiesta:q.info.celebration||'',segs:segs.map(({text,who,k,sec,sub,coro})=>({text,who,k,sec,sub,...(coro?{coro:1}:{})})),audio:A};hechos++;
   console.log(k,h,Object.values(A).map(a=>Math.round(a.dur/60)+' min').join(),'| letras nuevas:',letras)

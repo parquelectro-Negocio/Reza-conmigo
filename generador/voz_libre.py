@@ -15,7 +15,7 @@ for linea in sys.stdin:
     try:
         b = io.BytesIO()
         with wave.open(b, "wb") as w:
-            voz(p["voz"]).synthesize_wav(p["t"], w, syn_config=SynthesisConfig(length_scale=p["escala"], sentence_silence=0.25))
+            voz(p["voz"]).synthesize_wav(p["t"], w, syn_config=SynthesisConfig(length_scale=p["escala"], sentence_silence=0.45))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "-", "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "48k",
                         "-reservoir", "0", "-write_xing", "0", "-id3v2_version", "0", "-f", "mp3", p["f"]], input=b.getvalue(), check=True)
         r = {"ok": 1}
