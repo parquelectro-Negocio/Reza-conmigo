@@ -70,7 +70,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;min-height:
 dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);width:min(560px,calc(100% - 24px));max-height:88vh;overflow:auto;padding:20px}dialog::backdrop{background:#0009}dialog h2{font:700 1.6em/1.1 Alegreya,serif}
 .o{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}.o label{font-weight:700}.o small{color:var(--soft);font-size:.88em}.ck{grid-template-columns:1fr auto;align-items:center}.ck small{grid-column:1/-1}.ck input{width:30px;height:30px;accent-color:#7a3c9c}#ok{width:100%;margin-top:16px;background:#4b2560;color:#fff;border:0;min-height:56px}#try{justify-self:start;margin-top:6px}
 </style>
-<dialog id="opt" aria-labelledby="oh"><h2 id="oh">Opciones</h2><div id="ol"></div><button id="ok">Listo</button></dialog>
+<dialog id="opt" aria-labelledby="oh"><h2 id="oh">Opciones</h2><div id="ol"></div><p style="margin-top:14px"><a href="muestras/">Escuchar las voces disponibles</a></p><button id="ok">Listo</button></dialog>
 <script type="module">
 import{S,H,iso,usar,feria,elegir,fetchHour,build,cut}from'./rezo.js';
 const $=i=>document.getElementById(i),CDN='https://cdn.jsdelivr.net/npm/breviarium@3.2.1/dist/';
@@ -84,7 +84,7 @@ const OPT=[['letra','Tamaño de la letra',[['1','Normal'],['1.2','Grande'],['1.4
 ['vel','Velocidad de la voz',[['0.8','Pausada'],['0.92','Tranquila'],['1','Normal'],['1.15','Rápida']]],
 ['voz','Voz',[['auto','Grabada (la mejor)'],['cel','La del teléfono']],'Si un rezo no está grabado, lo lee el teléfono.'],
 ['nom','Voz del teléfono: cuál',[['','La que elija el teléfono']],'Probá varias: algunas suenan mejor que otras.'],
-['acento','Acento de la voz grabada',[['ar','Argentina'],['es','España']]],
+['acento','Acento de la voz grabada',[['ar','Argentina, dos voces'],['ar1','Argentina, solo voz de mujer'],['es','España']]],
 ['titulos','Anunciar cada parte',0,'Dice "Himno", "Primer salmo", etcétera. Ayuda cuando no mirás la pantalla.'],
 ['solo','Empezar a rezar apenas se abre',0,'Para el auto: decís "Hey Google, abrí Rezá conmigo" y arranca. Hace falta tener la app instalada en la pantalla de inicio.'],
 ['invit','Empezar laudes con el invitatorio',0,'Por ahora, con la voz del teléfono.']];

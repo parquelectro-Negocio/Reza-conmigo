@@ -14,7 +14,7 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 let letras=0,pedidos=0,last=0;
 let py,cola=[];
 function libre(t,voz,f){if(!py){py=spawn('python3',[R+'/generador/voz_libre.py'],{stdio:['pipe','pipe','inherit'],env:{...process.env,VOCES:process.env.VOCES||CA+'/voces'}});createInterface({input:py.stdout}).on('line',l=>cola.shift()?.ok(JSON.parse(l)));const cae=()=>{for(const c of cola.splice(0))c.no(Object.assign(Error('Se cerro el programa de voz libre.'),{fatal:1}))};py.on('exit',cae);py.on('error',cae)}
- return new Promise((ok,no)=>{cola.push({ok,no});py.stdin.write(JSON.stringify({t,voz,f,escala:1/(1+parseFloat(C.velocidad)/100)})+'\n')})}
+ return new Promise((ok,no)=>{cola.push({ok,no});const [n,v]=voz.split('@');py.stdin.write(JSON.stringify({t,voz:n,f,escala:1/((1+parseFloat(C.velocidad)/100)*(+v||1))})+'\n')})}
 async function decir(t,voz){const f=CA+'/'+createHash('sha1').update([voz,C.velocidad,t].join('|')).digest('hex')+'.mp3';if(fs.existsSync(f))return fs.readFileSync(f);
  if(!AZURE){const r=await libre(t,voz,f+'.tmp.mp3');if(r.error)throw Error('Voz libre: '+r.error);const b=limpiar(fs.readFileSync(f+'.tmp.mp3'));fs.rmSync(f+'.tmp.mp3');if(!b.length)throw Error('audio vacio');fs.writeFileSync(f,b);letras+=t.length;pedidos++;return b}
  const body=`<speak version='1.0' xml:lang='${voz.slice(0,5)}'><voice name='${voz}'><prosody rate='${C.velocidad}'>${esc(t)}</prosody></voice></speak>`;
@@ -40,4 +40,7 @@ for(let n=0;n<C.dias&&!corte;n++){const D=new Date(y,m-1,d+n,12),k=z.iso(D),P={}
   console.log(k,h,Object.values(A).map(a=>Math.round(a.dur/60)+' min').join(),'| letras nuevas:',letras)
  }catch(e){console.error(k,h,e.message);if(e.fatal)corte=e}}
  if(Object.keys(P).length)fs.writeFileSync(`${OUT}/${k}.json`,JSON.stringify(P))}
-console.log(`Listo: ${hechos} rezos, ${pedidos} pedidos y ${letras} letras nuevas.`);py?.stdin.end();if(!hechos)process.exit(1);
+console.log(`Listo: ${hechos} rezos, ${pedidos} pedidos y ${letras} letras nuevas.`);if(!AZURE&&C.muestras?.length&&!corte){const MD=R+'/sitio/muestras';fs.mkdirSync(MD,{recursive:true});const T='Dios mío, ven en mi auxilio. Señor, date prisa en socorrerme. Gloria al Padre, y al Hijo, y al Espíritu Santo.';const L=[];
+ for(const [i,[voz,nom]] of C.muestras.entries()){try{fs.writeFileSync(`${MD}/${i+1}.mp3`,await decir(T,voz));L.push(`<li><b>${i+1}. ${nom}</b><audio controls preload="none" src="${i+1}.mp3"></audio></li>`)}catch(e){console.error('muestra',voz,e.message)}}
+ fs.writeFileSync(MD+'/index.html',`<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Voces para elegir</title><style>body{font:18px/1.4 system-ui,sans-serif;max-width:640px;margin:auto;padding:20px}li{list-style:none;margin:0 0 22px}audio{width:100%;margin-top:6px}</style><h1>Voces para elegir</h1><p>Escuchá cada una y decile a Claude el número de la que te guste.</p><ul>${L.join('')}</ul><p><a href="../">Volver a Rezá conmigo</a></p></html>`)}
+py?.stdin.end();if(!hechos)process.exit(1);

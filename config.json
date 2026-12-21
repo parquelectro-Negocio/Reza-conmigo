@@ -1,14 +1,76 @@
 {
-  "rezos": ["laudes", "visperas", "completas"],
+  "rezos": [
+    "laudes",
+    "visperas",
+    "completas"
+  ],
   "dias": 3,
   "velocidad": "-6%",
-  "acentos": ["ar", "es"],
+  "acentos": [
+    "ar",
+    "ar1",
+    "es"
+  ],
   "voces": {
-    "ar": ["es-AR-TomasNeural", "es-AR-ElenaNeural"],
-    "es": ["es-ES-AlvaroNeural", "es-ES-ElviraNeural"]
+    "ar": [
+      "es-AR-TomasNeural",
+      "es-AR-ElenaNeural"
+    ],
+    "es": [
+      "es-ES-AlvaroNeural",
+      "es-ES-ElviraNeural"
+    ]
   },
   "voces_libres": {
-    "ar": ["es_AR-daniela-high", "es_MX-ald-medium"],
-    "es": ["es_ES-davefx-medium", "es_ES-sharvard-medium"]
-  }
+    "ar": [
+      "es_AR-daniela-high",
+      "es_MX-ald-medium@1.2"
+    ],
+    "ar1": [
+      "es_AR-daniela-high",
+      "es_AR-daniela-high"
+    ],
+    "es": [
+      "es_ES-davefx-medium",
+      "es_ES-sharvard-medium"
+    ]
+  },
+  "muestras": [
+    [
+      "es_AR-daniela-high",
+      "Daniela, Argentina (mujer)"
+    ],
+    [
+      "es_MX-ald-medium",
+      "Ald, México (varón), la de ahora"
+    ],
+    [
+      "es_MX-ald-medium@1.2",
+      "Ald, México (varón), más rápida"
+    ],
+    [
+      "es_MX-ald-medium@1.35",
+      "Ald, México (varón), bien rápida"
+    ],
+    [
+      "es_ES-davefx-medium",
+      "Dave, España (varón)"
+    ],
+    [
+      "es_ES-davefx-medium@1.1",
+      "Dave, España (varón), más rápida"
+    ],
+    [
+      "es_ES-carlfm-x_low",
+      "Carl, España (varón)"
+    ],
+    [
+      "es_ES-sharvard-medium",
+      "Sharvard, España"
+    ],
+    [
+      "es_MX-claude-high",
+      "Claude, México (mujer)"
+    ]
+  ]
 }
