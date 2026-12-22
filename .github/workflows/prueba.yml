@@ -1,4 +1,4 @@
-name: Prueba de claridad de voz
+name: Prueba de voces naturales
 on:
   workflow_dispatch:
   push:
@@ -7,10 +7,16 @@ on:
 jobs:
   prueba:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install --break-system-packages -q piper-tts==1.9.2 faster-whisper
-          python3 prueba/prueba.py
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+          pip install --break-system-packages -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --break-system-packages -q "kokoro>=0.9" soundfile coqui-tts || pip install --break-system-packages -q "kokoro>=0.9" soundfile
+          python3 prueba/comparar.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: muestras
+          path: out
