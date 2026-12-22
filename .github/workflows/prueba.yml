@@ -10,10 +10,14 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
-          pip install --break-system-packages -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install --break-system-packages -q "kokoro>=0.9" soundfile coqui-tts || pip install --break-system-packages -q "kokoro>=0.9" soundfile
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9" soundfile "misaki[es]" || true
+          pip install -q coqui-tts || true
           python3 prueba/comparar.py
       - uses: actions/upload-artifact@v4
         if: always()
