@@ -22,9 +22,13 @@ try:
     from TTS.api import TTS
     tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2")
     print("hablantes:", tts.speakers[:60], flush=True)
-    for s, d in [("Ana Florence","XTTS, Ana (mujer)"),("Sofia Hellen","XTTS, Sofía (mujer)"),("Claribel Dervla","XTTS, Claribel (mujer)"),("Tammie Ema","XTTS, Tammie (mujer)"),("Dionisio Schuyler","XTTS, Dionisio (varón)"),("Andrew Chipper","XTTS, Andrés (varón)"),("Marcos Rudaski","XTTS, Marcos (varón)")]:
+    for s, d in [("Ana Florence","XTTS, Ana (mujer)"),("Sofia Hellen","XTTS, Sofía (mujer)"),("Claribel Dervla","XTTS, Claribel (mujer)"),("Tammie Ema","XTTS, Tammie (mujer)"),("Dionisio Schuyler","XTTS, Dionisio (varón)"),("Andrew Chipper","XTTS, Andrew (varón)"),("Marcos Rudaski","XTTS, Marcos (varón)")]:
         try:
             tts.tts_to_file(text=T, speaker=s, language="es", file_path="/tmp/x.wav"); mp3("/tmp/x.wav", "xtts-"+s.split()[0].lower(), d)
         except Exception as e: print("falla", s, e)
 except Exception: traceback.print_exc()
 json.dump(hechas, open("out/lista.json","w"), ensure_ascii=False)
+import html
+items=[("../muestras/1.mp3","0. Daniela (la que usás ahora)")]+[(f"{n}.mp3",f"{i}. {d}") for i,(n,d) in enumerate(hechas,1)]
+li="".join(f'<li><b>{html.escape(d)}</b><audio controls preload="none" src="{f}"></audio></li>' for f,d in items)
+open("out/index.html","w").write(f'''<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Comparar voces</title><style>body{{font:18px/1.4 system-ui,sans-serif;max-width:640px;margin:auto;padding:20px}}ul{{padding:0}}li{{list-style:none;margin:0 0 22px}}audio{{width:100%;margin-top:6px}}</style><h1>Comparar voces</h1><p>Todas leen el mismo texto. Escuchalas y decile a Claude el número de la que más te guste.</p><ul>{li}</ul><p><a href="../">Volver a Rezá conmigo</a></p></html>''')
