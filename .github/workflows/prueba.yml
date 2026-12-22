@@ -15,7 +15,7 @@ jobs:
           python-version: '3.11'
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
-          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q "kokoro>=0.9" soundfile "misaki[es]" || true
           pip install -q coqui-tts || true
           python3 prueba/comparar.py
