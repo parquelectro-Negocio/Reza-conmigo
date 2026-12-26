@@ -16,17 +16,13 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
-          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "kokoro>=0.9" soundfile "misaki[es]" || true
-          pip install -q coqui-tts || true
-          python3 prueba/comparar.py
-      - name: Guardar las muestras en la pagina
-        run: |
-          rm -rf sitio/comparar && mkdir -p sitio/comparar && cp out/*.mp3 out/index.html sitio/comparar/
-          git config user.name "reza-conmigo" && git config user.email "reza-conmigo@users.noreply.github.com"
-          git add sitio/comparar && git commit -m "Muestras para comparar voces" && git push
-          gh workflow run audios.yml --ref main
-        env:
-          GH_TOKEN: ${{ github.token }}
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q piper-tts==1.9.2 faster-whisper numpy
+          (cd generador && npm install --no-audit --no-fund)
+          python3 -c "import json;c=json.load(open('config.json'));c.update(dias=1,acentos=['ar1'],muestras=[]);json.dump(c,open('config.json','w'))"
+          node generador/generar.mjs
+          python3 prueba/diccion.py
