@@ -25,4 +25,4 @@ jobs:
           (cd generador && npm install --no-audit --no-fund)
           python3 -c "import json;c=json.load(open('config.json'));c.update(dias=1,acentos=['ar1'],muestras=[]);json.dump(c,open('config.json','w'))"
           node generador/generar.mjs
-          python3 prueba/diccion.py
+          python3 prueba/ajustes.py
