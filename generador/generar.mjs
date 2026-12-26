@@ -14,7 +14,7 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 let letras=0,pedidos=0,last=0;
 // Como pronuncia mejor la voz libre (probado con un reconocedor de voz). Solo cambia el audio.
 const TIT={Himno:'El himno',Preces:'Las preces',Responsorio:'El responsorio',Cántico:'El cántico',Padrenuestro:'El Padrenuestro',Invitatorio:'El invitatorio'};
-const oral=t=>AZURE?t:t.replace(/\.\s+(Amén|Aleluya)\b/g,(m,w)=>', '+w.toLowerCase()).replace(/\bam[eé]n\b/gi,m=>(m[0]=='A'?'A':'a')+'mmén').replace(/\baleluya\b/gi,m=>(m[0]=='A'?'A':'a')+'leluia');
+const oral=t=>AZURE?t:t.replace(/\.\s+(Amén|Aleluya)\b/g,(m,w)=>', '+w.toLowerCase()).replace(/\bam[eé]n\b/gi,m=>(m[0]=='A'?'A':'a')+'mmén').replace(/\baleluya\b/gi,m=>(m[0]=='A'?'A':'a')+'leluia').replace(/\bsiglos\b/g,'sigglos').replace(/\bSiglos\b/g,'Sigglos').replace(/\bJosé\b/g,'Jjosé').replace(/\bjuramento\b/g,'jjuramento');
 let py,cola=[];
 function libre(t,voz,f){if(!py){py=spawn('python3',[R+'/generador/voz_libre.py'],{stdio:['pipe','pipe','inherit'],env:{...process.env,VOCES:process.env.VOCES||CA+'/voces'}});createInterface({input:py.stdout}).on('line',l=>cola.shift()?.ok(JSON.parse(l)));const cae=()=>{for(const c of cola.splice(0))c.no(Object.assign(Error('Se cerro el programa de voz libre.'),{fatal:1}))};py.on('exit',cae);py.on('error',cae)}
  return new Promise((ok,no)=>{cola.push({ok,no});const [n,v]=voz.split('@');py.stdin.write(JSON.stringify({t,voz:n,f,escala:1/((1+parseFloat(C.velocidad)/100)*(+v||1))})+'\n')})}
