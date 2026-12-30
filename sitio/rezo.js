@@ -70,4 +70,4 @@ async function build(h,o,info,d,cfg={}){
   part('Padrenuestro');add(alt(o.invitacion_padrenuestro,c));add(PN,'V');fin(o.oracion_final);bye()}else{fin(o.oracion_final);bless()}
  return S}
 
-export{S,H,iso,usar,feria,elegir,hablar,fetchHour,build,cut};
+export{S,H,iso,usar,feria,elegir,hablar,fetchHour,build,cut,G,PN,BEN,MAG,NUN,YC,SAL,REG};

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><title>Grabar oraciones</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#4b2560">
+<style>
+@font-face{font-family:Alegreya;font-weight:400;src:url(../fuentes/alegreya-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:400;src:url(../fuentes/alegreya-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:700;src:url(../fuentes/alegreya-sans-latin-700-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16121f);--ink:light-dark(#211a2b,#f1ecf5);--soft:light-dark(#5d5468,#b9aec6);--line:light-dark(#ded8e4,#564a6b);--red:light-dark(#b01c2e,#ff8d8d)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 'Alegreya Sans',system-ui,sans-serif}
+header{background:#4b2560;color:#fff;padding:22px 20px}header h1{margin:0 0 6px;font:700 34px/1.1 Alegreya,Georgia,serif}header p{margin:6px 0}
+main{max-width:720px;margin:auto;padding:12px 20px 140px}
+.c{border-bottom:1.5px solid var(--line);padding:22px 0}.c h2{margin:0 0 8px;font-size:17px;color:var(--red)}.c h2 span{color:var(--soft);font-weight:400}
+.t{font:23px/1.5 Alegreya,Georgia,serif;white-space:pre-line;margin:0 0 14px}
+.b{display:flex;gap:10px;flex-wrap:wrap}button{font:inherit;font-weight:700;min-height:56px;border-radius:14px;border:1.5px solid var(--line);background:none;color:inherit;padding:8px 18px;cursor:pointer}
+.rec{background:#b01c2e;color:#fff;border:0}.rec.on{background:#222;animation:p 1s infinite}@keyframes p{50%{opacity:.6}}
+.ok::after{content:'  ✓ Grabado';color:#2a8a4a}
+#bar{position:fixed;inset:auto 0 0;background:#2a1838;color:#fff;padding:12px 20px max(14px,env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between}
+#bar button{background:#ffc46b;color:#1d1028;border:0}#bar button:disabled{opacity:.4}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header><h1>Grabar las oraciones fijas</h1>
+<p>Estas partes se repiten en todos los rezos. Grabadas con voz de verdad, se entienden mucho mejor.</p>
+<p><b>Consejos:</b> buscá un lugar silencioso, sostené el celular a un palmo de la boca, esperá un segundo después de tocar Grabar y leé tranquilo, como cuando rezás. Si te equivocás, grabá de nuevo: reemplaza la anterior.</p>
+<p>Lo grabado queda guardado en este celular aunque cierres la página. Al final tocá <b>Descargar todo</b> y mandale el archivo a Claude.</p></header>
+<main id="l"></main>
+<div id="bar"><span id="n">0 grabadas</span><button id="zip" disabled>Descargar todo</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);let T=[],rec=null,cur=null,db=null;const G={};
+const abrir=()=>new Promise(r=>{try{const q=indexedDB.open('grabar',1);q.onupgradeneeded=()=>q.result.createObjectStore('a');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}});
+const put=(k,v)=>db&&new Promise(r=>{const t=db.transaction('a','readwrite');t.objectStore('a').put(v,k);t.oncomplete=r;t.onerror=r});
+const all=()=>db?new Promise(r=>{const o={},t=db.transaction('a').objectStore('a').openCursor();t.onsuccess=e=>{const c=e.target.result;if(c){o[c.key]=c.value;c.continue()}else r(o)};t.onerror=()=>r(o)}):{};
+const cuenta=()=>{const n=Object.keys(G).length;$('n').textContent=n+' de '+T.length+' grabadas';$('zip').disabled=!n};
+function pintar(){$('l').replaceChildren(...T.map(x=>{const c=document.createElement('section');c.className='c';c.id='c'+x.id;
+ const h=document.createElement('h2');h.textContent=x.id+'. '+x.titulo;if(G[x.id])h.className='ok';
+ const p=document.createElement('p');p.className='t';p.textContent=x.texto;
+ const b=document.createElement('div');b.className='b';const r=document.createElement('button');r.className='rec';r.textContent='● Grabar';r.onclick=()=>grabar(x,r,h);
+ const e=document.createElement('button');e.textContent='▶ Escuchar';e.hidden=!G[x.id];e.onclick=()=>new Audio(URL.createObjectURL(G[x.id].blob)).play();
+ b.append(r,e);c.append(h,p,b);c._e=e;return c}));cuenta()}
+async function grabar(x,r,h){
+ if(rec){const was=cur;rec.stop();if(was===x.id)return}
+ let s;try{s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}})}catch{alert('Necesito permiso para usar el micrófono.');return}
+ const ch=[];rec=new MediaRecorder(s);cur=x.id;r.classList.add('on');r.textContent='■ Detener';
+ rec.ondataavailable=e=>ch.push(e.data);
+ rec.onstop=async()=>{s.getTracks().forEach(t=>t.stop());r.classList.remove('on');r.textContent='● Grabar';const blob=new Blob(ch,{type:rec.mimeType||'audio/webm'});rec=null;cur=null;
+  if(blob.size<2000)return;G[x.id]={blob,tipo:blob.type};await put(x.id,G[x.id]);h.className='ok';$('c'+x.id)._e.hidden=false;cuenta()};
+ rec.start()}
+$('zip').onclick=async()=>{const z=new JSZip();for(const [k,v] of Object.entries(G)){const ext=/mp4|aac|m4a/.test(v.tipo)?'m4a':/ogg/.test(v.tipo)?'ogg':'webm';z.file(k+'.'+ext,v.blob)}
+ const b=await z.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='grabaciones-reza-conmigo.zip';document.body.append(a);a.click();a.remove()};
+(async()=>{db=await abrir();Object.assign(G,await all());T=await (await fetch('textos.json')).json();pintar()})();
+}
+</script></body></html>

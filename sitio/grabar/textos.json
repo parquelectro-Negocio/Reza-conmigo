@@ -1,0 +1,142 @@
+[
+ {
+  "id": "01",
+  "titulo": "Comienzo",
+  "texto": "Dios mío, ven en mi auxilio."
+ },
+ {
+  "id": "02",
+  "titulo": "Comienzo (respuesta)",
+  "texto": "Señor, date prisa en socorrerme."
+ },
+ {
+  "id": "03",
+  "titulo": "Gloria (primera parte)",
+  "texto": "Gloria al Padre, y al Hijo, y al Espíritu Santo."
+ },
+ {
+  "id": "04",
+  "titulo": "Gloria (segunda parte)",
+  "texto": "Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén."
+ },
+ {
+  "id": "05",
+  "titulo": "Gloria con aleluya (todo el año menos Cuaresma)",
+  "texto": "Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén. Aleluya."
+ },
+ {
+  "id": "06",
+  "titulo": "Amén",
+  "texto": "Amén."
+ },
+ {
+  "id": "07",
+  "titulo": "Padrenuestro",
+  "texto": "Padre nuestro, que estás en el cielo,\nsantificado sea tu Nombre;\nvenga a nosotros tu reino;\nhágase tu voluntad en la tierra como en el cielo.\nDanos hoy nuestro pan de cada día;\nperdona nuestras ofensas,\ncomo también nosotros perdonamos a los que nos ofenden;\nno nos dejes caer en la tentación,\ny líbranos del mal. Amén."
+ },
+ {
+  "id": "08",
+  "titulo": "Cántico de Zacarías, estrofa 1 de 5",
+  "texto": "Bendito sea el Señor, Dios de Israel,\nporque ha visitado y redimido a su pueblo,\nsuscitándonos una fuerza de salvación\nen la casa de David, su siervo,\nsegún lo había predicho desde antiguo\npor boca de sus santos profetas."
+ },
+ {
+  "id": "09",
+  "titulo": "Cántico de Zacarías, estrofa 2 de 5",
+  "texto": "Es la salvación que nos libra de nuestros enemigos\ny de la mano de todos los que nos odian;\nrealizando la misericordia\nque tuvo con nuestros padres,\nrecordando su santa alianza\ny el juramento que juró a nuestro padre Abrahán."
+ },
+ {
+  "id": "10",
+  "titulo": "Cántico de Zacarías, estrofa 3 de 5",
+  "texto": "Para concedernos que, libres de temor,\narrancados de la mano de los enemigos,\nle sirvamos con santidad y justicia,\nen su presencia, todos nuestros días."
+ },
+ {
+  "id": "11",
+  "titulo": "Cántico de Zacarías, estrofa 4 de 5",
+  "texto": "Y a ti, niño, te llamarán profeta del Altísimo,\nporque irás delante del Señor\na preparar sus caminos,\nanunciando a su pueblo la salvación,\nel perdón de sus pecados."
+ },
+ {
+  "id": "12",
+  "titulo": "Cántico de Zacarías, estrofa 5 de 5",
+  "texto": "Por la entrañable misericordia de nuestro Dios,\nnos visitará el sol que nace de lo alto,\npara iluminar a los que viven en tinieblas\ny en sombra de muerte,\npara guiar nuestros pasos\npor el camino de la paz."
+ },
+ {
+  "id": "13",
+  "titulo": "Cántico de María, estrofa 1 de 4",
+  "texto": "Proclama mi alma la grandeza del Señor,\nse alegra mi espíritu en Dios, mi salvador;\nporque ha mirado la humillación de su esclava."
+ },
+ {
+  "id": "14",
+  "titulo": "Cántico de María, estrofa 2 de 4",
+  "texto": "Desde ahora me felicitarán todas las generaciones,\nporque el Poderoso ha hecho obras grandes por mí:\nsu nombre es santo,\ny su misericordia llega a sus fieles\nde generación en generación."
+ },
+ {
+  "id": "15",
+  "titulo": "Cántico de María, estrofa 3 de 4",
+  "texto": "Él hace proezas con su brazo:\ndispersa a los soberbios de corazón,\nderriba del trono a los poderosos\ny enaltece a los humildes,\na los hambrientos los colma de bienes\ny a los ricos los despide vacíos."
+ },
+ {
+  "id": "16",
+  "titulo": "Cántico de María, estrofa 4 de 4",
+  "texto": "Auxilia a Israel, su siervo,\nacordándose de la misericordia\n—como lo había prometido a nuestros padres—\nen favor de Abrahán\ny su descendencia por siempre."
+ },
+ {
+  "id": "17",
+  "titulo": "Despedida de laudes y vísperas",
+  "texto": "El Señor nos bendiga, nos guarde de todo mal y nos lleve a la vida eterna."
+ },
+ {
+  "id": "18",
+  "titulo": "Despedida de la hora intermedia",
+  "texto": "Bendigamos al Señor."
+ },
+ {
+  "id": "19",
+  "titulo": "Despedida (respuesta)",
+  "texto": "Demos gracias a Dios."
+ },
+ {
+  "id": "20",
+  "titulo": "Completas: examen",
+  "texto": "Hagamos un breve silencio para repasar el día y pedir perdón."
+ },
+ {
+  "id": "21",
+  "titulo": "Completas: Yo confieso",
+  "texto": "Yo confieso ante Dios todopoderoso\ny ante ustedes, hermanos,\nque he pecado mucho\nde pensamiento, palabra, obra y omisión.\nPor mi culpa, por mi culpa, por mi gran culpa.\nPor eso ruego a santa María, siempre Virgen,\na los ángeles, a los santos\ny a ustedes, hermanos,\nque intercedan por mí ante Dios, nuestro Señor."
+ },
+ {
+  "id": "22",
+  "titulo": "Completas: perdón",
+  "texto": "Dios todopoderoso tenga misericordia de nosotros, perdone nuestros pecados y nos lleve a la vida eterna."
+ },
+ {
+  "id": "23",
+  "titulo": "Cántico de Simeón, estrofa 1 de 3",
+  "texto": "Ahora, Señor, según tu promesa,\npuedes dejar a tu siervo irse en paz."
+ },
+ {
+  "id": "24",
+  "titulo": "Cántico de Simeón, estrofa 2 de 3",
+  "texto": "Porque mis ojos han visto a tu Salvador,\na quien has presentado ante todos los pueblos:"
+ },
+ {
+  "id": "25",
+  "titulo": "Cántico de Simeón, estrofa 3 de 3",
+  "texto": "luz para alumbrar a las naciones\ny gloria de tu pueblo Israel."
+ },
+ {
+  "id": "26",
+  "titulo": "Completas: bendición final",
+  "texto": "El Señor todopoderoso nos conceda una noche tranquila y una santa muerte."
+ },
+ {
+  "id": "27",
+  "titulo": "Salve",
+  "texto": "Dios te salve, Reina y Madre de misericordia,\nvida, dulzura y esperanza nuestra; Dios te salve.\nA ti llamamos los desterrados hijos de Eva;\na ti suspiramos, gimiendo y llorando en este valle de lágrimas.\nEa, pues, Señora, abogada nuestra,\nvuelve a nosotros esos tus ojos misericordiosos;\ny después de este destierro muéstranos a Jesús,\nfruto bendito de tu vientre.\n¡Oh clementísima, oh piadosa,\noh dulce Virgen María!"
+ },
+ {
+  "id": "28",
+  "titulo": "Reina del cielo (tiempo de Pascua)",
+  "texto": "Reina del cielo, alégrate, aleluya,\nporque el Señor, a quien has merecido llevar, aleluya,\nha resucitado, según su palabra, aleluya.\nRuega al Señor por nosotros, aleluya."
+ }
+]

@@ -1,0 +1,1 @@
+Grabaciones reales de las partes fijas. Cada archivo NN.mp3 corresponde al texto NN de sitio/grabar/textos.json (MP3 mono 24 kHz 48 kbps).
